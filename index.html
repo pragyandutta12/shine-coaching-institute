@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHINE COACHING INSTITUTE - Building Strong Students. Creating Brighter Futures.</title>
+  <meta name="description" content="Quality education, personal attention, and strong academic foundations at a value every student can afford.">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Optional Supabase JS SDK CDN Fallback -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="container">
+      <a href="#" class="nav-brand" onclick="switchView('home'); return false;">
+        <div class="nav-brand-icon">✨</div>
+        <span>SHINE COACHING INSTITUTE</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link active" data-view="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-view="about">About Us</a></li>
+          <li><a href="#" class="nav-link" onclick="openModal('demoModal'); return false;">Book a Demo Class</a></li>
+          <li><a href="#" class="nav-link" onclick="openModal('admissionModal'); return false;">Get Admission</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm" onclick="openModal('demoModal')">BOOK A DEMO CLASS</button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+          <div class="hamburger-box">
+            <div class="hamburger-line"></div>
+            <div class="hamburger-line"></div>
+            <div class="hamburger-line"></div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="appMain">
+
+    <!-- ==================== HOME PAGE VIEW ==================== -->
+    <div id="view-home" class="page-view">
+      
+      <!-- HERO SECTION -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="hero-tag">
+                <span>✨ SHINE COACHING INSTITUTE</span>
+              </div>
+              <h1 class="hero-title" id="publicHeroHeadline">
+                Building Strong Students. Creating Brighter Futures.
+              </h1>
+              <p class="hero-description" id="publicHeroSubtext">
+                Quality education, personal attention and strong academic foundations at a value that every student can afford.
+              </p>
+              
+              <div class="hero-buttons">
+                <button class="btn btn-primary btn-lg" onclick="openModal('demoModal')">BOOK A DEMO CLASS</button>
+                <button class="btn btn-secondary btn-lg" onclick="openModal('admissionModal')">GET ADMISSION</button>
+              </div>
+
+              <div class="hero-features">
+                <div class="hero-feature-item">
+                  <span class="hero-feature-icon">✓</span> Affordable Learning
+                </div>
+                <div class="hero-feature-item">
+                  <span class="hero-feature-icon">✓</span> Expert Teachers
+                </div>
+                <div class="hero-feature-item">
+                  <span class="hero-feature-icon">✓</span> Personal Guidance
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-image-wrapper">
+              <img src="assets/images/hero_classroom.jpg" alt="Shine Coaching Institute Classroom Environment">
+              <div class="hero-badge-float">
+                <div class="hero-badge-icon">🎓</div>
+                <div class="hero-badge-text">
+                  <strong>Student-First Focus</strong>
+                  <span>Concept-Based Learning</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT INTRODUCTION SECTION -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="intro-grid">
+            <div class="intro-image">
+              <img src="assets/images/about_teachers.jpg" alt="Teachers at Shine Coaching Institute">
+            </div>
+            <div class="intro-content">
+              <span class="section-badge">Our Purpose</span>
+              <h2 class="section-title">Quality Education Made Affordable</h2>
+              <p class="lead">
+                Shine Coaching Institute was created with a simple purpose: <strong>To provide quality education at an affordable price.</strong>
+              </p>
+              <p>
+                We believe that good education should not be unnecessarily expensive. Every student deserves access to knowledgeable teachers, clear guidance, and a supportive learning environment that encourages curiosity and confidence.
+              </p>
+              <p>
+                Our teaching methodology focuses on true conceptual understanding rather than rote memorization, helping students build solid foundations that empower them academically and in life.
+              </p>
+              <div class="quote-box">
+                "We don't just teach students. We help them become better, more confident learners."
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE US SECTION -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge">Why Choose Us</span>
+            <h2 class="section-title">Advantages of Studying at Shine</h2>
+            <p class="section-subtitle">A supportive, structured academic environment designed for real improvement.</p>
+          </div>
+
+          <div class="advantages-grid">
+            <div class="advantage-card">
+              <div class="advantage-icon">💡</div>
+              <h3>Affordable & Value-for-Money</h3>
+              <p>High-quality education accessible to every family at honest, affordable rates.</p>
+            </div>
+
+            <div class="advantage-card">
+              <div class="advantage-icon">👨‍🏫</div>
+              <h3>Experienced Teachers</h3>
+              <p>Dedicated educators with deep subject expertise and a passion for teaching.</p>
+            </div>
+
+            <div class="advantage-card">
+              <div class="advantage-icon">🎯</div>
+              <h3>Personal Attention</h3>
+              <p>Small batch sizes ensuring individual academic support for every student.</p>
+            </div>
+
+            <div class="advantage-card">
+              <div class="advantage-icon">🧠</div>
+              <h3>Focus on Understanding</h3>
+              <p>Emphasis on conceptual clarity instead of stressful, superficial memorization.</p>
+            </div>
+
+            <div class="advantage-card">
+              <div class="advantage-icon">📈</div>
+              <h3>Academic Improvement</h3>
+              <p>Structured practice and regular tracking to ensure continuous score growth.</p>
+            </div>
+
+            <div class="advantage-card">
+              <div class="advantage-icon">🌟</div>
+              <h3>Confident Learners</h3>
+              <p>Helping students develop critical thinking and self-assurance in solving problems.</p>
+            </div>
+
+            <div class="advantage-card">
+              <div class="advantage-icon">🌱</div>
+              <h3>Supportive Environment</h3>
+              <p>A friendly, welcoming classroom where questions are always welcomed.</p>
+            </div>
+
+            <div class="advantage-card">
+              <div class="advantage-icon">📋</div>
+              <h3>Regular Guidance</h3>
+              <p>Continuous feedback, exam readiness strategies, and study planning.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOTIVATIONAL BANNER -->
+      <section class="motivation-section">
+        <div class="container">
+          <div class="motivation-content">
+            <h2 class="motivation-quote" id="publicMotivationQuote">
+              "Every student has the potential to shine."
+            </h2>
+            <p class="motivation-subtext">
+              Learn today. Grow tomorrow. Strong foundations create strong futures.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUBJECTS SECTION -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge">Curriculum</span>
+            <h2 class="section-title">Core Subjects Offered</h2>
+            <p class="section-subtitle">Comprehensive coaching focused on strong academic fundamentals.</p>
+          </div>
+
+          <div class="subjects-grid">
+            <div class="subject-card">
+              <div class="subject-icon-box">📐</div>
+              <h3>Mathematics</h3>
+              <p>Building strong logical reasoning, problem-solving skills, and clarity in core mathematical concepts.</p>
+              <span class="subject-tag">Conceptual Clarity</span>
+            </div>
+
+            <div class="subject-card">
+              <div class="subject-icon-box">🔬</div>
+              <h3>Science</h3>
+              <p>Fostering scientific thinking through engaging physics, chemistry, and biology principles.</p>
+              <span class="subject-tag">Practical Knowledge</span>
+            </div>
+
+            <div class="subject-card">
+              <div class="subject-icon-box">🌍</div>
+              <h3>Social Science</h3>
+              <p>Developing deep understanding in History, Geography, Civics, and Economics with analytical notes.</p>
+              <span class="subject-tag">Structured Learning</span>
+            </div>
+
+            <div class="subject-card">
+              <div class="subject-icon-box">📚</div>
+              <h3>English</h3>
+              <p>Enhancing grammar accuracy, comprehension skills, writing capabilities, and vocabulary mastery.</p>
+              <span class="subject-tag">Language Mastery</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REVIEWS SECTION -->
+      <section class="section">
+        <div class="container">
+          <div class="reviews-header">
+            <div>
+              <span class="section-badge">Student & Parent Feedback</span>
+              <h2 class="section-title" style="margin-bottom:0.5rem;">What Our Community Says</h2>
+              <p class="section-subtitle">Real feedback from students and parents enrolled with us.</p>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('reviewModal')">Write a Review</button>
+          </div>
+
+          <div class="reviews-grid" id="publicReviewsGrid">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SHINE ACHIEVERS (TOPPERS) SECTION -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge">Student Achievements</span>
+            <h2 class="section-title">Shine Achievers</h2>
+            <p class="section-subtitle">Celebrating the hard work and progress of our students.</p>
+          </div>
+
+          <div class="toppers-grid" id="publicToppersGrid">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PARENT CONNECTION SECTION -->
+      <section class="section">
+        <div class="container">
+          <div class="parent-grid">
+            <div class="parent-content">
+              <span class="section-badge">Parent Partnership</span>
+              <h2 class="section-title">Staying Connected with Parents</h2>
+              <p class="lead">
+                We believe parents play a crucial role in a child's academic journey.
+              </p>
+              <ul class="parent-list">
+                <li class="parent-list-item">
+                  <div class="parent-list-icon">✓</div>
+                  <div><strong>Track Academic Progress:</strong> Regular updates on your child's learning trajectory.</div>
+                </li>
+                <li class="parent-list-item">
+                  <div class="parent-list-icon">✓</div>
+                  <div><strong>Direct Teacher Discussions:</strong> Open communication with faculty to address specific learning needs.</div>
+                </li>
+                <li class="parent-list-item">
+                  <div class="parent-list-icon">✓</div>
+                  <div><strong>Personalized Guidance:</strong> Clear feedback on areas of improvement and growth strategies.</div>
+                </li>
+                <li class="parent-list-item">
+                  <div class="parent-list-icon">✓</div>
+                  <div><strong>Reassuring Learning Environment:</strong> Reassuring support ensuring students feel motivated, not stressed.</div>
+                </li>
+              </ul>
+              <button class="btn btn-primary" onclick="openModal('demoModal')">BOOK A DEMO CLASS TODAY</button>
+            </div>
+
+            <div class="parent-image">
+              <img src="assets/images/parent_counseling.jpg" alt="Parent Guidance counseling at Shine Coaching Institute">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALL TO ACTION BANNER -->
+      <section class="section" style="padding-top: 0;">
+        <div class="container">
+          <div class="cta-banner">
+            <h2>Ready to Help Your Child Shine?</h2>
+            <p>Take the first step toward better learning and stronger academic foundations at an affordable value.</p>
+            <div class="cta-buttons">
+              <button class="btn btn-primary btn-lg" onclick="openModal('demoModal')">BOOK A DEMO CLASS</button>
+              <button class="btn btn-secondary btn-lg" onclick="openModal('admissionModal')">GET ADMISSION</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================== ABOUT US PAGE VIEW ==================== -->
+    <div id="view-about" class="page-view" style="display: none;">
+      
+      <section class="hero-section" style="padding: 3rem 0;">
+        <div class="container text-center" style="text-align: center; max-width: 800px; margin: 0 auto;">
+          <span class="section-badge">Our Story & Philosophy</span>
+          <h1 class="hero-title">About Shine Coaching Institute</h1>
+          <p class="hero-description">
+            Founded with a shared mission to make quality academic coaching accessible, effective, and empowering for every student.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="intro-grid" style="margin-bottom: 4rem;">
+            <div class="intro-content">
+              <h2 class="section-title">The Foundation of Shine</h2>
+              <p class="lead">
+                Shine Coaching Institute was started by <strong>four teachers</strong> who shared the exact same core belief:
+              </p>
+              <div class="quote-box" style="margin-bottom: 1.5rem;">
+                "Every student deserves access to good education."
+              </div>
+              <p>
+                The four founding teachers wanted to create a place where students could learn properly, understand concepts clearly, ask questions freely, and receive personal guidance. They believed that quality education should not be unnecessarily expensive.
+              </p>
+              <p>
+                Their vision was simple yet impactful: provide students with solid teaching, clear conceptual clarity, personal attention, proper academic guidance, and a warm, supportive learning environment.
+              </p>
+            </div>
+            <div class="intro-image">
+              <img src="assets/images/about_teachers.jpg" alt="Four founding teachers collaborating">
+            </div>
+          </div>
+
+          <!-- TIMELINE STORY -->
+          <div class="section-header">
+            <span class="section-badge">Our Journey</span>
+            <h2 class="section-title">Our Growth & Expanding Community</h2>
+            <p class="section-subtitle">How one simple idea is growing into a larger educational community.</p>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <span class="timeline-year">Beginning</span>
+                <h3 class="timeline-title">Four Teachers & One Simple Idea</h3>
+                <p>
+                  Four passionate educators united to offer affordable, concept-focused coaching to local students. Armed with dedication and student-first values, Shine Coaching Institute began its journey.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <span class="timeline-year">Expansion</span>
+                <h3 class="timeline-title">Welcoming New Team Members</h3>
+                <p>
+                  As more students joined and our vision expanded, the team welcomed <strong>two new faculty members</strong>. Together, we are expanding our teaching capabilities while maintaining our core values: quality education, affordable learning, personal attention, and continuous student improvement.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <span class="timeline-year">Future Vision</span>
+                <h3 class="timeline-title">Building a Brighter Tomorrow</h3>
+                <p>
+                  We continue to build a larger educational community where students learn with confidence, parents stay reassured, and academic potential is realized every single day.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>SHINE COACHING INSTITUTE</h3>
+          <p>Helping students learn better, grow stronger and shine brighter through quality, value-for-money education.</p>
+          <div style="font-size: 0.9rem; color: #94a3b8;">
+            <div>📞 <span id="publicPhone">+91 98765 43210</span></div>
+            <div>💬 WhatsApp: <span id="publicWhatsapp">+91 98765 43210</span></div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="switchView('home'); return false;">Home</a></li>
+            <li><a href="#" onclick="switchView('about'); return false;">About Us</a></li>
+            <li><a href="#" onclick="openModal('demoModal'); return false;">Book a Demo Class</a></li>
+            <li><a href="#" onclick="openModal('admissionModal'); return false;">Get Admission</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Subjects</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="switchView('home'); return false;">Mathematics</a></li>
+            <li><a href="#" onclick="switchView('home'); return false;">Science</a></li>
+            <li><a href="#" onclick="switchView('home'); return false;">Social Science</a></li>
+            <li><a href="#" onclick="switchView('home'); return false;">English</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Institute Contact</h4>
+          <div class="footer-contact-item">
+            <span>📍</span>
+            <span id="publicAddress">123 Academic Enclave, Main Knowledge Road, City</span>
+          </div>
+          <div class="footer-contact-item">
+            <span>✉️</span>
+            <span id="publicEmail">info@shinecoaching.edu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Shine Coaching Institute. All rights reserved.</div>
+        <div>
+          <!-- Subtle Admin Link in Footer as explicitly required -->
+          <span class="admin-footer-link" onclick="openAdminPortal()">Admin Panel</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. BOOK DEMO CLASS MODAL -->
+  <div class="modal-backdrop" id="demoModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Book a Free Demo Class</h3>
+        <button class="modal-close" onclick="closeModal('demoModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="demoClassForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="demoStudentName">Student Name <span class="required">*</span></label>
+            <input type="text" class="form-control" id="demoStudentName" placeholder="Enter student full name">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="demoClass">Class / Grade <span class="required">*</span></label>
+            <select class="form-control" id="demoClass">
+              <option value="">-- Select Class --</option>
+              <option value="Class 6">Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10">Class 10</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="demoSubject">Preferred Subject <span class="required">*</span></label>
+            <select class="form-control" id="demoSubject">
+              <option value="">-- Select Subject --</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science">Science</option>
+              <option value="Social Science">Social Science</option>
+              <option value="English">English</option>
+              <option value="All Subjects">All Subjects</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="demoParentName">Parent / Guardian Name <span class="required">*</span></label>
+            <input type="text" class="form-control" id="demoParentName" placeholder="Enter parent full name">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="demoStudentPhone">Student / Contact Phone Number <span class="required">*</span></label>
+            <input type="tel" class="form-control" id="demoStudentPhone" placeholder="10-digit mobile number">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="demoStudentWhatsapp">Student / Parent WhatsApp Number <span class="required">*</span></label>
+            <input type="tel" class="form-control" id="demoStudentWhatsapp" placeholder="10-digit WhatsApp number">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 1.5rem;">SUBMIT DEMO REQUEST</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. GET ADMISSION MODAL -->
+  <div class="modal-backdrop" id="admissionModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Get Admission - Shine Coaching Institute</h3>
+        <button class="modal-close" onclick="closeModal('admissionModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="admissionForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="admStudentName">Student Name <span class="required">*</span></label>
+            <input type="text" class="form-control" id="admStudentName" placeholder="Enter student full name">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="admClass">Class / Grade <span class="required">*</span></label>
+            <select class="form-control" id="admClass">
+              <option value="">-- Select Class --</option>
+              <option value="Class 6">Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10">Class 10</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Required Subjects <span class="required">*</span></label>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="admSubjects" value="Mathematics"> Mathematics
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="admSubjects" value="Science"> Science
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="admSubjects" value="Social Science"> Social Science
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="admSubjects" value="English"> English
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="admParentName">Parent Name <span class="required">*</span></label>
+            <input type="text" class="form-control" id="admParentName" placeholder="Enter parent name">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="admParentWhatsapp">Parent WhatsApp Number <span class="required">*</span></label>
+            <input type="tel" class="form-control" id="admParentWhatsapp" placeholder="10-digit WhatsApp number">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="admParentPhone">Parent Phone Number <span class="required">*</span></label>
+            <input type="tel" class="form-control" id="admParentPhone" placeholder="10-digit contact phone">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 1.5rem;">ADMISSION NOW</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. WRITE REVIEW MODAL -->
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Write a Review</h3>
+        <button class="modal-close" onclick="closeModal('reviewModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="reviewForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reviewAuthorName">Student / Parent Name <span class="required">*</span></label>
+            <input type="text" class="form-control" id="reviewAuthorName" placeholder="Your full name">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Star Rating <span class="required">*</span></label>
+            <div class="star-rating-selector" id="starRatingSelector">
+              <span class="star-icon active" data-rating="1">★</span>
+              <span class="star-icon active" data-rating="2">★</span>
+              <span class="star-icon active" data-rating="3">★</span>
+              <span class="star-icon active" data-rating="4">★</span>
+              <span class="star-icon active" data-rating="5">★</span>
+            </div>
+            <input type="hidden" id="reviewRatingInput" value="5">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reviewText">Your Review <span class="required">*</span></label>
+            <textarea class="form-control" id="reviewText" rows="4" placeholder="Share your experience studying at Shine Coaching Institute..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">SUBMIT REVIEW</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. ADMIN LOGIN & FIRST-TIME SETUP MODAL -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal-container" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Admin Portal Login</h3>
+        <button class="modal-close" onclick="closeModal('adminLoginModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- FIRST-TIME SETUP BOX -->
+        <div id="adminSetupBox" style="display: none;">
+          <div style="background-color: var(--primary-light); border: 1px solid var(--primary-border); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.9rem; color: var(--primary-color);">
+            🔒 <strong>First-Time Admin Setup</strong><br>
+            Please create a secure admin password for your portal.
+          </div>
+          <form id="adminSetupForm">
+            <div class="form-group">
+              <label class="form-label" for="setupPasswordInput">Create Admin Password</label>
+              <input type="password" class="form-control" id="setupPasswordInput" placeholder="Enter new admin password">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setupConfirmPasswordInput">Confirm Password</label>
+              <input type="password" class="form-control" id="setupConfirmPasswordInput" placeholder="Confirm admin password">
+            </div>
+            <div id="setupFeedback" style="color: var(--danger-color); font-size: 0.85rem; margin-bottom: 1rem;"></div>
+            <button type="submit" class="btn btn-primary btn-block">SAVE PASSWORD & ENTER DASHBOARD</button>
+          </form>
+        </div>
+
+        <!-- REGULAR LOGIN BOX -->
+        <div id="adminLoginBox">
+          <form id="adminLoginForm">
+            <div class="form-group">
+              <label class="form-label" for="adminPasswordInput">Admin Password</label>
+              <input type="password" class="form-control" id="adminPasswordInput" placeholder="Enter admin password">
+            </div>
+            <div id="loginFeedback" style="color: var(--danger-color); font-size: 0.85rem; margin-bottom: 1rem;"></div>
+            <button type="submit" class="btn btn-primary btn-block">LOGIN TO DASHBOARD</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. ADMIN DASHBOARD MODAL -->
+  <div class="modal-backdrop" id="adminDashboardModal">
+    <div class="modal-container modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Admin Dashboard - Shine Coaching Institute</h3>
+        <div>
+          <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Logout</button>
+          <button class="modal-close" onclick="closeModal('adminDashboardModal')" style="margin-left: 0.5rem;">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding: 0;">
+        <div class="admin-layout">
+          <!-- Admin Sidebar -->
+          <div class="admin-sidebar">
+            <ul class="admin-sidebar-nav">
+              <li class="admin-nav-item active" data-tab="overview">📊 Overview</li>
+              <li class="admin-nav-item" data-tab="demos">📝 Demo Classes</li>
+              <li class="admin-nav-item" data-tab="admissions">🎓 Admissions</li>
+              <li class="admin-nav-item" data-tab="reviews">💬 Reviews</li>
+              <li class="admin-nav-item" data-tab="toppers">🏆 Achievers</li>
+              <li class="admin-nav-item" data-tab="content">⚙️ Website Content</li>
+              <li class="admin-nav-item" data-tab="password">🔒 Change Password</li>
+            </ul>
+          </div>
+
+          <!-- Admin Content Area -->
+          <div class="admin-content">
+
+            <!-- TAB 1: OVERVIEW -->
+            <div class="admin-tab-content" id="tab-overview">
+              <h3 style="margin-bottom: 1.25rem;">Dashboard Overview</h3>
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-card-label">Demo Class Requests</div>
+                  <div class="stat-card-value" id="statDemoCount">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-card-label">Admission Applications</div>
+                  <div class="stat-card-value" id="statAdmCount">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-card-label">Total Reviews</div>
+                  <div class="stat-card-value" id="statReviewCount">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-card-label">Achievers / Toppers</div>
+                  <div class="stat-card-value" id="statTopperCount">0</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: DEMO CLASSES -->
+            <div class="admin-tab-content" id="tab-demos" style="display: none;">
+              <h3 style="margin-bottom: 1.25rem;">Demo Class Submissions</h3>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Class</th>
+                      <th>Subject</th>
+                      <th>Parent</th>
+                      <th>Contact / WhatsApp</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="demoTableBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 3: ADMISSIONS -->
+            <div class="admin-tab-content" id="tab-admissions" style="display: none;">
+              <h3 style="margin-bottom: 1.25rem;">Admission Applications</h3>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Class</th>
+                      <th>Subjects</th>
+                      <th>Parent</th>
+                      <th>Parent Phone</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admissionsTableBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 4: REVIEWS -->
+            <div class="admin-tab-content" id="tab-reviews" style="display: none;">
+              <h3 style="margin-bottom: 1.25rem;">Student & Parent Reviews Moderation</h3>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Author</th>
+                      <th>Rating</th>
+                      <th>Review Text</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reviewsTableBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 5: ACHIEVERS / TOPPERS -->
+            <div class="admin-tab-content" id="tab-toppers" style="display: none;">
+              <h3 style="margin-bottom: 1.25rem;">Manage Shine Achievers</h3>
+              
+              <!-- Add Topper Form -->
+              <div style="background-color: var(--bg-main); border: 1px solid var(--border-light); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+                <h4 style="margin-bottom: 1rem;">Add New Achiever / Topper</h4>
+                <form id="addTopperForm">
+                  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                      <label class="form-label">Student Name *</label>
+                      <input type="text" class="form-control" id="topStudentName" placeholder="e.g. Rahul Sharma" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Class *</label>
+                      <input type="text" class="form-control" id="topClass" placeholder="e.g. Class 10 CBSE" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Percentage / Score *</label>
+                      <input type="text" class="form-control" id="topPercentage" placeholder="e.g. 96.5% Board Exam" required>
+                    </div>
+                  </div>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                      <label class="form-label">Subject / Achievement</label>
+                      <input type="text" class="form-control" id="topAchievement" placeholder="e.g. Science & Math Topper">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Photo Image URL (Optional)</label>
+                      <input type="url" class="form-control" id="topPhotoUrl" placeholder="https://example.com/photo.jpg">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Student Testimonial / Review (Optional)</label>
+                    <input type="text" class="form-control" id="topReview" placeholder="e.g. Shine Coaching helped me understand complex concepts easily!">
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">ADD ACHIEVER TO HOMEPAGE</button>
+                </form>
+              </div>
+
+              <!-- Toppers Table -->
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Class</th>
+                      <th>Score</th>
+                      <th>Achievement</th>
+                      <th>Visibility</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="toppersTableBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 6: WEBSITE CONTENT -->
+            <div class="admin-tab-content" id="tab-content" style="display: none;">
+              <h3 style="margin-bottom: 1.25rem;">Website Dynamic Content</h3>
+              <form id="siteContentForm">
+                <div class="form-group">
+                  <label class="form-label">Hero Headline</label>
+                  <input type="text" class="form-control" id="editHeroHeadline">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Hero Subtext</label>
+                  <textarea class="form-control" id="editHeroSubtext" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Motivational Quote</label>
+                  <input type="text" class="form-control" id="editMotivationQuote">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                  <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" class="form-control" id="editPhone">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">WhatsApp Number</label>
+                    <input type="text" class="form-control" id="editWhatsapp">
+                  </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                  <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="editEmail">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Physical Address</label>
+                    <input type="text" class="form-control" id="editAddress">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">SAVE WEBSITE CONTENT</button>
+              </form>
+            </div>
+
+            <!-- TAB 7: CHANGE PASSWORD -->
+            <div class="admin-tab-content" id="tab-password" style="display: none;">
+              <h3 style="margin-bottom: 1.25rem;">Change Admin Password</h3>
+              <form id="changePasswordForm" style="max-width: 400px;">
+                <div class="form-group">
+                  <label class="form-label">New Password</label>
+                  <input type="password" class="form-control" id="changeNewPwd" placeholder="Enter new password">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Confirm New Password</label>
+                  <input type="password" class="form-control" id="changeConfirmPwd" placeholder="Confirm new password">
+                </div>
+                <div id="changePwdFeedback" style="color: var(--danger-color); font-size: 0.85rem; margin-bottom: 1rem;"></div>
+                <button type="submit" class="btn btn-primary">UPDATE PASSWORD</button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/db.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
